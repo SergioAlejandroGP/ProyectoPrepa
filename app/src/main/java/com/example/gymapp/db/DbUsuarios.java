@@ -4,6 +4,7 @@ import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
+import android.util.Log;
 
 import androidx.annotation.Nullable;
 
@@ -40,9 +41,13 @@ public class DbUsuarios extends DbHelper {
 
 
     public boolean verificarUsuario(String usuario, String contraseña) {
-        String[] columns = { "id" }; // Selecciona solo la columna de ID
-        String selection = "pass = ? AND pass = ?";
+        String[] columns = { "id" };
+        String selection = "user = ? AND pass = ?";
         String[] selectionArgs = { usuario, contraseña };
+
+        Log.d("DEBUG", "user: " + usuario);
+        Log.d("DEBUG", "pass: " + contraseña);
+
         Cursor cursor = database.query(TABLA_USUARIOS, columns, selection, selectionArgs, null, null, null);
         boolean existeUsuario = cursor.getCount() > 0;
         cursor.close();

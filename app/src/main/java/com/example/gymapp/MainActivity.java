@@ -11,18 +11,22 @@ import android.widget.Button;
 import android.widget.Toast;
 
 import com.example.gymapp.db.DbHelper;
+import com.example.gymapp.funciones.CambioPantallas;
 
 public class MainActivity extends AppCompatActivity {
 
+    Button button;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-
-
+        Button button = findViewById(R.id.button);
+        button.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                CambioPantallas.InicioDeSecion(MainActivity.this);
+            }
+        });
     }
-    public void onClick(View v) {
-        Intent intent = new Intent(this, InicioDeSecion.class);
-        startActivity(intent);
-    }
+
 }

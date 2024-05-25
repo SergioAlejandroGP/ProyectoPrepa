@@ -3,22 +3,29 @@ package com.example.gymapp;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Color;
+import android.health.connect.datatypes.MenstruationFlowRecord;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
+import com.example.gymapp.InicioDeSecion;
 
 import com.example.gymapp.db.DbUsuarios;
+import com.example.gymapp.funciones.CambioPantallas;
+import com.example.gymapp.funciones.ColorText;
 import com.google.android.material.snackbar.Snackbar;
 import androidx.appcompat.app.AlertDialog;
+import com.example.gymapp.funciones.Utils;
 
 public class InicioDeSecion extends AppCompatActivity {
 
     EditText txtUser,txtPass;
-    Button btnAgregar;
+    Button btnAgregar,button;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -27,61 +34,54 @@ public class InicioDeSecion extends AppCompatActivity {
         txtUser = findViewById(R.id.txtUser);
         txtPass = findViewById(R.id.txtPass);
         btnAgregar = findViewById(R.id.btnAgregar);
-        //Function agregar usuario
-       /* btnAgregar.setOnClickListener(new View.OnClickListener() {
+        button = findViewById(R.id.button2);
+        Utils.ValidarSesion(InicioDeSecion.this);
+        button.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View v) {
-                DbUsuarios dbUsuarios = new DbUsuarios(InicioDeSecion.this);
-                long id = dbUsuarios.ingresarUsuarios(txtUser.getText().toString(),txtPass.getText().toString());
-                if(id > 0){
-                    Toast.makeText(InicioDeSecion.this,"Registro guardado", Toast.LENGTH_SHORT).show();
-                    limpiar();
-                }else{
-                    Toast.makeText(InicioDeSecion.this,"Error al guardar", Toast.LENGTH_SHORT).show();
-                }
+            public void onClick(View v)
+            {
+                CambioPantallas.Registro(InicioDeSecion.this);
             }
         });
-        */
         btnAgregar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 DbUsuarios dbUsuarios = new DbUsuarios(InicioDeSecion.this);
-                String usuario = txtUser.getText().toString();
-                String contraseña = txtPass.getText().toString();
+                String usuario = txtUser.getText().toString().trim();
+                String contraseña = txtPass.getText().toString().trim();
 
-                if (usuario.equals("admin") && contraseña.equals("admin")) {
-                    Intent intent = new Intent(InicioDeSecion.this,PantallaAdmin.class);
-                    startActivity(intent);
+                Log.d("DEBUG", "user: " + usuario);
+                Log.d("DEBUG", "pass: " + contraseña);
+
+                if (usuario.isEmpty() || contraseña.isEmpty()) {
+                    Utils.MensajeErrorS(InicioDeSecion.this);
+                     if (usuario.isEmpty() ) {
+                        txtUser.setHintTextColor(Color.RED);
+                    } else {
+                        txtUser.setHintTextColor(Color.BLACK);
+                    }
+                    if (contraseña.isEmpty()) {
+                        txtPass.setHintTextColor(Color.RED);
+                    } else {
+                        txtPass.setHintTextColor(Color.BLACK);
+                    }
+                }else if (usuario.equals("admin") && contraseña.equals("admin")) {
+                    Utils.GuardarSesion(InicioDeSecion.this);
+                    CambioPantallas.Admin(InicioDeSecion.this);
+                    Utils.limpiar(txtUser, txtPass);
+                    finish();
                 }else if (dbUsuarios.verificarUsuario(usuario, contraseña)) {
-                    Toast.makeText(InicioDeSecion.this, "Inicio de sesión exitoso", Toast.LENGTH_SHORT).show();
-                    hola();
-                    limpiar();
-                } else {
-                    new AlertDialog.Builder(InicioDeSecion.this)
-                            .setTitle("Error")
-                            .setMessage("Usuario o contraseña incorrectos")
-                            .setPositiveButton(android.R.string.ok, null)
-                            .show();
-                    txtUser.setTextColor(Color.RED);
-                    txtPass.setTextColor(Color.RED);
-                }
+                    Utils.GuardarSesion(InicioDeSecion.this);
+                    CambioPantallas.CambioMenu(InicioDeSecion.this);
+                    Utils.limpiar(txtUser, txtPass);
+                    finish();
 
+                } else {
+                    Utils.MensajeErrorC(InicioDeSecion.this);
+                    ColorText.ColorRojo(txtUser, txtPass);
+                }
             }
         });
     }
-    public void hola() {
-        Intent intent = new Intent(this, MenuBienvenida.class);
-        startActivity(intent);
-    }
-    public void limpiar(){
-        txtUser.setText("");
-        txtPass.setText("");
-    }
-    /* PARA MOSTAR MENSAJE CON BTN ACEPTAR
 
-            OTRA FORMA
-        tvErrorMessage.setText("Usuario o contraseña incorrectos");
-                    tvErrorMessage.setVisibility(View.VISIBLE);tvErrorMessage.setText("Usuario o contraseña incorrectos");
-                    tvErrorMessage.setVisibility(View.VISIBLE);
-    */
 }
