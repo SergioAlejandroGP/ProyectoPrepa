@@ -4,14 +4,13 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".InicioDeSecion"
-    android:background="@drawable/fondo4">
+    android:background="@drawable/fondo4"
+    tools:context=".InicioDeSecion">
 
     <EditText
         android:id="@+id/txtUser"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="123dp"
         android:ems="10"
         android:hint="Usuario"
         android:inputType="text"
@@ -21,52 +20,44 @@
         android:textColorHint="#FFFFFF"
         android:textColorLink="#FFFFFF"
         android:textSize="24sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <EditText
-        android:id="@+id/txtPass"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="69dp"
-        android:layout_marginEnd="2dp"
-        android:ems="10"
-        android:hint="Contraseña"
-        android:inputType="text"
-        android:textAlignment="center"
-        android:textColor="#FFFCFC"
-        android:textColorHighlight="#F6F6F6"
-        android:textColorHint="#FAFAFA"
-        android:textColorLink="#F3EEEE"
-        android:textSize="24sp"
-        app:layout_constraintEnd_toEndOf="@+id/txtUser"
-        app:layout_constraintTop_toBottomOf="@+id/txtUser" />
+        tools:layout_editor_absoluteX="67dp"
+        tools:layout_editor_absoluteY="123dp" />
 
     <Button
         android:id="@+id/btnAgregar"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="270dp"
         android:backgroundTint="#00FF0A"
         android:text="Iniciar Sesión "
         android:textColor="#000000"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        tools:layout_editor_absoluteX="137dp"
+        tools:layout_editor_absoluteY="413dp" />
 
     <Button
         android:id="@+id/button2"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="44dp"
         android:backgroundTint="#00FF0A"
         android:onClick="Registro"
         android:text="Registrarse"
         android:textColor="#0C0C0C"
-        app:layout_constraintStart_toStartOf="@+id/btnAgregar"
-        app:layout_constraintTop_toBottomOf="@+id/btnAgregar" />
+        tools:layout_editor_absoluteX="145dp"
+        tools:layout_editor_absoluteY="506dp" />
+
+    <EditText
+        android:id="@+id/txtPass"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:ems="10"
+        android:hint="Contraseña"
+        android:inputType="textPassword"
+        android:textAlignment="center"
+        android:textColor="#FAF9F9"
+        android:textColorHint="#FAF9F9"
+        android:textColorLink="#EFEEEE"
+        android:textSize="24sp"
+        tools:layout_editor_absoluteX="66dp"
+        tools:layout_editor_absoluteY="264dp" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>
