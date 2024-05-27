@@ -36,7 +36,7 @@ public class CambioPantallas {
         Intent intent = new Intent(context, InicioDeSecion.class);
         context.startActivity(intent);
     }
-    public static void btnAgregarOnClickListener(Activity activity,Button btnAgregar, EditText txtUser, EditText txtPass, Context context) {
+    public static void btnAgregarOnClickListener(Activity activity, Button btnAgregar, EditText txtUser, EditText txtPass, Context context) {
         btnAgregar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -57,29 +57,37 @@ public class CambioPantallas {
                     }
                 } else {
                     DbUsuarios dbUsuarios = new DbUsuarios(context);
-                    long id = dbUsuarios.ingresarUsuarios(usuario, contraseña);
-                    if (id > 0) {
+
+                    if (dbUsuarios.usuarioExiste(usuario)) {
                         new AlertDialog.Builder(context)
-                                .setTitle("Registro guardado")
-                                .setMessage("Usuario: " + usuario + "\nContraseña: " + contraseña)
-                                .setPositiveButton("Iniciar sesión", new DialogInterface.OnClickListener() {
-                                    public void onClick(DialogInterface dialog, int which) {
-                                        Intent intent = new Intent(context, InicioDeSecion.class);
-                                        context.startActivity(intent);
-                                        Utils.limpiar(txtUser, txtPass);
-                                    }
-                                })
+                                .setTitle("Error")
+                                .setMessage("El usuario ya existe. Por favor, elija un nombre de usuario diferente.")
+                                .setPositiveButton(android.R.string.ok, null)
                                 .show();
-
                     } else {
-                        Snackbar.make(v, "Error al guardar", Snackbar.LENGTH_SHORT).show();
-
+                        long id = dbUsuarios.ingresarUsuarios(usuario, contraseña);
+                        if (id > 0) {
+                            new AlertDialog.Builder(context)
+                                    .setTitle("Registro guardado")
+                                    .setMessage("Usuario: " + usuario + "\nContraseña: " + contraseña)
+                                    .setPositiveButton("Iniciar sesión", new DialogInterface.OnClickListener() {
+                                        public void onClick(DialogInterface dialog, int which) {
+                                            Utils.GuardarSesion(context, usuario);
+                                            Intent intent = new Intent(context, InicioDeSecion.class);
+                                            context.startActivity(intent);
+                                            Utils.limpiar(txtUser, txtPass);
+                                            activity.finish();
+                                        }
+                                    })
+                                    .show();
+                        } else {
+                            Snackbar.make(v, "Error al guardar", Snackbar.LENGTH_SHORT).show();
+                        }
                     }
-
                 }
-
             }
         });
     }
+
 
 }

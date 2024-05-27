@@ -66,12 +66,12 @@ public class InicioDeSecion extends AppCompatActivity {
                         txtPass.setHintTextColor(Color.BLACK);
                     }
                 }else if (usuario.equals("admin") && contraseña.equals("admin")) {
-                    Utils.GuardarSesion(InicioDeSecion.this);
+                    Utils.GuardarSesion(InicioDeSecion.this,usuario);
                     CambioPantallas.Admin(InicioDeSecion.this);
                     Utils.limpiar(txtUser, txtPass);
                     finish();
                 }else if (dbUsuarios.verificarUsuario(usuario, contraseña)) {
-                    Utils.GuardarSesion(InicioDeSecion.this);
+                    Utils.GuardarSesion(InicioDeSecion.this,usuario);
                     CambioPantallas.CambioMenu(InicioDeSecion.this);
                     Utils.limpiar(txtUser, txtPass);
                     finish();

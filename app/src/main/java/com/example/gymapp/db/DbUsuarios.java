@@ -54,6 +54,17 @@ public class DbUsuarios extends DbHelper {
         return existeUsuario;
     }
 
+    public boolean usuarioExiste(String usuario) {
+        String[] columns = { "user" };
+        String selection = "user = ?";
+        String[] selectionArgs = { usuario };
+        String limit = "1";
+
+        Cursor cursor = database.query(TABLA_USUARIOS, columns, selection, selectionArgs, null, null, null, limit);
+        boolean exists = (cursor.getCount() > 0);
+        cursor.close();
+        return exists;
+    }
 }
 
 

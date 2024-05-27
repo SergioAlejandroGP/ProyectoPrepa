@@ -30,12 +30,14 @@ public class Utils {
     public static void ValidarSesion(Activity activity){
         SharedPreferences preferences = activity.getSharedPreferences("sesion", activity.MODE_PRIVATE);
         boolean isLoggedIn = preferences.getBoolean("isLoggedIn", false);
+        String username = preferences.getString("username", "");
 
         if (isLoggedIn) {
-            CambioPantallas.Admin(activity);
-            activity.finish();
-        }else if(isLoggedIn){
-            CambioPantallas.Admin(activity);
+            if (username.equals("admin")) {
+                CambioPantallas.Admin(activity);
+            } else {
+                CambioPantallas.CambioMenu(activity);
+            }
             activity.finish();
         }
     }
@@ -43,6 +45,7 @@ public class Utils {
         SharedPreferences preferences = activity.getSharedPreferences("sesion", activity.MODE_PRIVATE);
         SharedPreferences.Editor editor = preferences.edit();
         editor.putBoolean("isLoggedIn", false);
+        editor.putString("username", "");
         editor.apply();
 
         Intent intent = new Intent(activity, InicioDeSecion.class);
@@ -53,10 +56,11 @@ public class Utils {
         txtUser.setText("");
         txtPass.setText("");
     }
-    public static void GuardarSesion(Context context){
+    public static void GuardarSesion(Context context, String usuario){
         SharedPreferences preferences = context.getSharedPreferences("sesion",context.MODE_PRIVATE);
         SharedPreferences.Editor editor = preferences.edit();
         editor.putBoolean("isLoggedIn", true);
+        editor.putString("username", usuario);
         editor.apply();
     }
 

@@ -2,5 +2,8 @@
 <menu xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <item android:title="@string/cerrar_sesion" />
+    <item
+        android:id="@+id/menuCerrar"
+        android:title="@string/cerrar_sesion"
+        app:showAsAction="never" />
 </menu>
