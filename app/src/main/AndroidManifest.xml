@@ -13,6 +13,18 @@
         android:theme="@style/Theme.GymApp"
         tools:targetApi="31">
         <activity
+            android:name=".EditarPerfilActivity"
+            android:exported="false" />
+        <activity
+            android:name=".AgregarDatosPersonalesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".PantallaUsuarios"
+            android:exported="false" />
+        <activity
+            android:name=".ListaUsuariosActivity"
+            android:exported="false" />
+        <activity
             android:name=".PantallaRegristro"
             android:exported="false" />
         <activity

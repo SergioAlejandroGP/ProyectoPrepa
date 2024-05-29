@@ -8,6 +8,11 @@ import android.util.Log;
 
 import androidx.annotation.Nullable;
 
+import com.example.gymapp.funciones.Usuario;
+
+import java.util.ArrayList;
+import java.util.List;
+
 public class DbUsuarios extends DbHelper {
 
     Context context;
@@ -40,6 +45,7 @@ public class DbUsuarios extends DbHelper {
     }
 
 
+
     public boolean verificarUsuario(String usuario, String contraseña) {
         String[] columns = { "id" };
         String selection = "user = ? AND pass = ?";
@@ -65,6 +71,52 @@ public class DbUsuarios extends DbHelper {
         cursor.close();
         return exists;
     }
+    public List<Usuario> obtenerTodosLosUsuarios() {
+        List<Usuario> usuarios = new ArrayList<>();
+        Cursor cursor = null;
+
+        try {
+            cursor = database.query(TABLA_USUARIOS, null, null, null, null, null, null);
+            if (cursor.moveToFirst()) {
+                do {
+                    String user = cursor.getString(cursor.getColumnIndexOrThrow("user"));
+                    String pass = cursor.getString(cursor.getColumnIndexOrThrow("pass"));
+                    usuarios.add(new Usuario(user, pass));
+                } while (cursor.moveToNext());
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            if (cursor != null) {
+                cursor.close();
+            }
+        }
+        return usuarios;
+    }
+
+    public Usuario buscarUsuario(String usuario) {
+        Usuario encontrado = null;
+        String selection = "user = ?";
+        String[] selectionArgs = { usuario };
+        Cursor cursor = null;
+
+        try {
+            cursor = database.query(TABLA_USUARIOS, null, selection, selectionArgs, null, null, null);
+            if (cursor.moveToFirst()) {
+                String user = cursor.getString(cursor.getColumnIndexOrThrow("user"));
+                String pass = cursor.getString(cursor.getColumnIndexOrThrow("pass"));
+                encontrado = new Usuario(user, pass);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            if (cursor != null) {
+                cursor.close();
+            }
+        }
+        return encontrado;
+    }
+
 }
 
 
