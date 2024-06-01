@@ -13,46 +13,48 @@
         android:theme="@style/Theme.GymApp"
         tools:targetApi="31">
         <activity
-            android:name=".EditarPerfilActivity"
-            android:exported="false" />
-        <activity
-            android:name=".AgregarDatosPersonalesActivity"
-            android:exported="false" />
-        <activity
-            android:name=".PantallaUsuarios"
-            android:exported="false" />
-        <activity
             android:name=".ListaUsuariosActivity"
+            android:screenOrientation="portrait"
             android:exported="false" />
         <activity
             android:name=".PantallaRegristro"
+            android:screenOrientation="portrait"
             android:exported="false" />
         <activity
             android:name=".PantallaAdmin"
+            android:screenOrientation="portrait"
             android:exported="false" />
         <activity
             android:name=".PantallaEjercicios"
+            android:screenOrientation="portrait"
             android:exported="false" />
         <activity
             android:name=".PantallaSuplementacion"
+            android:screenOrientation="portrait"
             android:exported="false" />
         <activity
             android:name=".PantallaComida"
+            android:screenOrientation="portrait"
             android:exported="false" />
         <activity
             android:name=".PantallaRutina"
+            android:screenOrientation="portrait"
             android:exported="false" />
         <activity
             android:name=".Creditos"
+            android:screenOrientation="portrait"
             android:exported="false" />
         <activity
             android:name=".MenuBienvenida"
+            android:screenOrientation="portrait"
             android:exported="false" />
         <activity
             android:name=".InicioDeSecion"
+            android:screenOrientation="portrait"
             android:exported="false" />
         <activity
             android:name=".MainActivity"
+            android:screenOrientation="portrait"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

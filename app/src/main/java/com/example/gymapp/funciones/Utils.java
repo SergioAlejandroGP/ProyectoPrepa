@@ -52,6 +52,7 @@ public class Utils {
         activity.startActivity(intent);
         activity.finish();
     }
+
     public static void limpiar(EditText txtUser, EditText txtPass){
         txtUser.setText("");
         txtPass.setText("");

@@ -1,9 +1,77 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".Creditos">
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="@drawable/img">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Créditos de la Aplicación"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="@color/colorPrimaryC"
+        android:paddingBottom="16dp"
+        />
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+
+        android:scaleType="centerCrop"
+        android:contentDescription=""
+        android:layout_marginBottom="16dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Desarrollado por: El Equipo de GymApp"
+        android:textSize="16sp"
+        android:textColor="@color/colorAccent"
+       />
+
+    <!-- Añadir más detalles de los créditos aquí -->
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Especial agradecimiento a nuestros colaboradores:"
+        android:textSize="16sp"
+        android:textColor="@color/colorAccent"
+
+        android:layout_marginTop="16dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="-Sergio Alejandro Garcia Pineda"
+        android:textSize="14sp"
+        android:textColor="@color/colorTextSecondary"
+        />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="-Ulices Hernandez Rodriguez"
+        android:textSize="14sp"
+        android:textColor="@color/colorTextSecondary"
+        />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="- Jhonatan Alvarado Pureco"
+        android:textSize="14sp"
+        android:textColor="@color/colorTextSecondary"
+        />
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="-Julian Luquin"
+        android:textSize="14sp"
+        android:textColor="@color/colorTextSecondary"
+        />
+
+</LinearLayout>

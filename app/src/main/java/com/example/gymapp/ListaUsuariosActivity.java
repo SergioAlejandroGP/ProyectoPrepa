@@ -59,12 +59,12 @@ public class ListaUsuariosActivity extends AppCompatActivity {
             adapter.notifyDataSetChanged();
         });
 
-        listViewUsuarios.setOnItemClickListener((parent, view, position, id) -> {
+        /*listViewUsuarios.setOnItemClickListener((parent, view, position, id) -> {
             Usuario usuario = usuarios.get(position);
             Intent intent = new Intent(ListaUsuariosActivity.this, PantallaUsuarios.class);
             intent.putExtra("usuario_id", usuario.getId());
             startActivity(intent);
-        });
+        });*/
     }
 
     private void cargarUsuarios() {

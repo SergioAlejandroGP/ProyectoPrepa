@@ -2,4 +2,13 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="colorPrimary">#FF5722</color>
+    <color name="colorPrimaryDark">#E64A19</color>
+    <color name="colorAccent">#FFC107</color>
+    <color name="toolbarBackground">#FF5722</color>
+    <color name="toolbarTextColor">#FFFFFF</color>
+    <color name="colorPrimaryC">#FF5722</color>
+    <color name="colorAccentC">#4CAF50</color>
+    <color name="colorTextSecondary">#757575</color>
+
 </resources>

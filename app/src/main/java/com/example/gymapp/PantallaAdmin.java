@@ -38,15 +38,14 @@ public class PantallaAdmin extends AppCompatActivity {
             }
         });
         button3 = findViewById(R.id.button3);
-        button3.setOnClickListener(new View.OnClickListener() {
+        /*button3.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
 
                     Intent intent = new Intent(PantallaAdmin.this, PantallaUsuarios.class);
                     startActivity(intent);
-
             }
-        });
+        });*/
 
     }
 
