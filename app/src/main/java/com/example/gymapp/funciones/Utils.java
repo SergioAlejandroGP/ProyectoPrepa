@@ -5,9 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.widget.EditText;
-
 import androidx.appcompat.app.AlertDialog;
-
 import com.example.gymapp.InicioDeSecion;
 import com.example.gymapp.PantallaAdmin;
 
@@ -20,6 +18,7 @@ public class Utils {
                 .setPositiveButton(android.R.string.ok, null)
                 .show();
     }
+
     public static void MensajeErrorS(Context context){
         new AlertDialog.Builder(context)
                 .setTitle("Error")
@@ -27,6 +26,7 @@ public class Utils {
                 .setPositiveButton(android.R.string.ok, null)
                 .show();
     }
+
     public static void ValidarSesion(Activity activity){
         SharedPreferences preferences = activity.getSharedPreferences("sesion", activity.MODE_PRIVATE);
         boolean isLoggedIn = preferences.getBoolean("isLoggedIn", false);
@@ -41,6 +41,7 @@ public class Utils {
             activity.finish();
         }
     }
+
     public static void btnCerrarSesion(Activity activity){
         SharedPreferences preferences = activity.getSharedPreferences("sesion", activity.MODE_PRIVATE);
         SharedPreferences.Editor editor = preferences.edit();
@@ -57,6 +58,7 @@ public class Utils {
         txtUser.setText("");
         txtPass.setText("");
     }
+
     public static void GuardarSesion(Context context, String usuario){
         SharedPreferences preferences = context.getSharedPreferences("sesion",context.MODE_PRIVATE);
         SharedPreferences.Editor editor = preferences.edit();
@@ -64,6 +66,4 @@ public class Utils {
         editor.putString("username", usuario);
         editor.apply();
     }
-
 }
-
