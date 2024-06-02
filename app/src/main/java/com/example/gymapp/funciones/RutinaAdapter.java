@@ -1,5 +1,6 @@
 package com.example.gymapp.funciones;
 
+import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,31 +11,37 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.gymapp.R;
+import com.example.gymapp.db.DbRutinas;
 
 import java.util.List;
 
 public class RutinaAdapter extends RecyclerView.Adapter<RutinaAdapter.RutinaViewHolder> {
     private List<Rutina> listaRutinas;
+    private Context context;
 
-    public RutinaAdapter(List<Rutina> listaRutinas) {
+    public RutinaAdapter(List<Rutina> listaRutinas, Context context) {
         this.listaRutinas = listaRutinas;
+        this.context = context;
     }
 
     @NonNull
     @Override
     public RutinaViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_rutina, parent, false);
-        return new RutinaViewHolder(view);
+        View vistaRutina = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_rutina, parent, false);
+        return new RutinaViewHolder(vistaRutina);
     }
 
     @Override
     public void onBindViewHolder(@NonNull RutinaViewHolder holder, int position) {
-        Rutina rutina = listaRutinas.get(position);
-        holder.bind(rutina);
+        Rutina rutinaActual = listaRutinas.get(position);
+        holder.nombreRutina.setText(rutinaActual.getNombre());
+        holder.descripcionRutina.setText(rutinaActual.getDescripcion());
 
-        holder.btnEliminar.setOnClickListener(new View.OnClickListener() {
+        holder.botonEliminarRutina.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                DbRutinas dbRutinas = new DbRutinas(context);
+                dbRutinas.eliminarRutina(rutinaActual.getNombre());
                 listaRutinas.remove(position);
                 notifyItemRemoved(position);
                 notifyItemRangeChanged(position, listaRutinas.size());
@@ -47,26 +54,21 @@ public class RutinaAdapter extends RecyclerView.Adapter<RutinaAdapter.RutinaView
         return listaRutinas.size();
     }
 
+    public void filtrarLista(List<Rutina> rutinasFiltradas) {
+        listaRutinas = rutinasFiltradas;
+        notifyDataSetChanged();
+    }
+
     public static class RutinaViewHolder extends RecyclerView.ViewHolder {
-        private TextView tvNombre, tvDescripcion, tvEjercicios, tvSeriesRepeticiones, tvDescanso;
-        private Button btnEliminar;
+        public TextView nombreRutina;
+        public TextView descripcionRutina;
+        public Button botonEliminarRutina;
 
         public RutinaViewHolder(@NonNull View itemView) {
             super(itemView);
-            tvNombre = itemView.findViewById(R.id.tvNombre);
-            tvDescripcion = itemView.findViewById(R.id.tvDescripcion);
-            tvEjercicios = itemView.findViewById(R.id.tvEjercicios);
-            tvSeriesRepeticiones = itemView.findViewById(R.id.tvSeriesRepeticiones);
-            tvDescanso = itemView.findViewById(R.id.tvDescanso);
-            btnEliminar = itemView.findViewById(R.id.btnEliminar);
-        }
-
-        public void bind(Rutina rutina) {
-            tvNombre.setText(rutina.getNombre());
-            tvDescripcion.setText(rutina.getDescripcion());
-            tvEjercicios.setText(rutina.getEjercicios());
-            tvSeriesRepeticiones.setText(rutina.getSeriesRepeticiones());
-            tvDescanso.setText(rutina.getDescanso());
+            nombreRutina = itemView.findViewById(R.id.tvNombre);
+            descripcionRutina = itemView.findViewById(R.id.tvDescripcion);
+            botonEliminarRutina = itemView.findViewById(R.id.buttonEliminarRutina);
         }
     }
 }
