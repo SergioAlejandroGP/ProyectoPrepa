@@ -3,12 +3,13 @@ package com.example.gymapp.funciones;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.TextView;
+
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.gymapp.R;
-import com.example.gymapp.funciones.Rutina;
 
 import java.util.List;
 
@@ -29,11 +30,16 @@ public class RutinaAdapter extends RecyclerView.Adapter<RutinaAdapter.RutinaView
     @Override
     public void onBindViewHolder(@NonNull RutinaViewHolder holder, int position) {
         Rutina rutina = listaRutinas.get(position);
-        holder.nombre.setText(rutina.getNombre());
-        holder.descripcion.setText(rutina.getDescripcion());
-        holder.ejercicios.setText(rutina.getEjercicios());
-        holder.repeticiones.setText(rutina.getRepeticiones());
-        holder.descansos.setText(rutina.getDescansos());
+        holder.bind(rutina);
+
+        holder.btnEliminar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                listaRutinas.remove(position);
+                notifyItemRemoved(position);
+                notifyItemRangeChanged(position, listaRutinas.size());
+            }
+        });
     }
 
     @Override
@@ -42,15 +48,25 @@ public class RutinaAdapter extends RecyclerView.Adapter<RutinaAdapter.RutinaView
     }
 
     public static class RutinaViewHolder extends RecyclerView.ViewHolder {
-        TextView nombre, descripcion, ejercicios, repeticiones, descansos;
+        private TextView tvNombre, tvDescripcion, tvEjercicios, tvSeriesRepeticiones, tvDescanso;
+        private Button btnEliminar;
 
         public RutinaViewHolder(@NonNull View itemView) {
             super(itemView);
-            nombre = itemView.findViewById(R.id.nombre);
-            descripcion = itemView.findViewById(R.id.descripcion);
-            ejercicios = itemView.findViewById(R.id.ejercicios);
-            repeticiones = itemView.findViewById(R.id.repeticiones);
-            descansos = itemView.findViewById(R.id.descansos);
+            tvNombre = itemView.findViewById(R.id.tvNombre);
+            tvDescripcion = itemView.findViewById(R.id.tvDescripcion);
+            tvEjercicios = itemView.findViewById(R.id.tvEjercicios);
+            tvSeriesRepeticiones = itemView.findViewById(R.id.tvSeriesRepeticiones);
+            tvDescanso = itemView.findViewById(R.id.tvDescanso);
+            btnEliminar = itemView.findViewById(R.id.btnEliminar);
+        }
+
+        public void bind(Rutina rutina) {
+            tvNombre.setText(rutina.getNombre());
+            tvDescripcion.setText(rutina.getDescripcion());
+            tvEjercicios.setText(rutina.getEjercicios());
+            tvSeriesRepeticiones.setText(rutina.getSeriesRepeticiones());
+            tvDescanso.setText(rutina.getDescanso());
         }
     }
 }

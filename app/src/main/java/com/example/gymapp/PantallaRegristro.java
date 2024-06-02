@@ -37,5 +37,4 @@ public class PantallaRegristro extends AppCompatActivity {
         CambioPantallas.btnAgregarOnClickListener(PantallaRegristro.this,btnAgregar, txtUser, txtPass, this);
 
     }
-
 }

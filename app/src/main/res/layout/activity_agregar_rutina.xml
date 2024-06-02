@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    tools:context=".AgregarRutinaActivity">
+
+    <EditText
+        android:id="@+id/etNombreRutina"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Nombre de la Rutina"
+        android:inputType="text" />
+
+    <EditText
+        android:id="@+id/etDescripcion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Descripción"
+        android:inputType="text" />
+
+    <EditText
+        android:id="@+id/etEjercicios"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Ejercicios"
+        android:inputType="text" />
+
+    <EditText
+        android:id="@+id/etSeriesRepeticiones"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Series y Repeticiones"
+        android:inputType="text" />
+
+    <EditText
+        android:id="@+id/etDescanso"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Descanso"
+        android:inputType="text" />
+
+    <Button
+        android:id="@+id/btnAgregarRutina"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Agregar Rutina"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="16dp" />
+
+</LinearLayout>
