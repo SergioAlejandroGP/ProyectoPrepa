@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="16dp"
-    android:background="@drawable/img">
+    android:background="@drawable/dondoxdlol">
 
     <TextView
         android:layout_width="wrap_content"
@@ -18,60 +19,64 @@
 
     <ImageView
         android:layout_width="match_parent"
-        android:layout_height="200dp"
+        android:layout_height="327dp"
 
-        android:scaleType="centerCrop"
+        android:layout_marginBottom="16dp"
         android:contentDescription=""
-        android:layout_marginBottom="16dp"/>
+        android:scaleType="centerCrop" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-condensed"
         android:text="Desarrollado por: El Equipo de GymApp"
-        android:textSize="16sp"
-        android:textColor="@color/colorAccent"
-       />
+        android:textColor="@color/material_dynamic_primary90"
+        android:textColorLink="#FF9800"
+        android:textCursorDrawable="@drawable/logoapp"
+        android:textDirection="firstStrong"
+        android:textSize="31sp" />
 
     <!-- Añadir más detalles de los créditos aquí -->
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
         android:text="Especial agradecimiento a nuestros colaboradores:"
-        android:textSize="16sp"
-        android:textColor="@color/colorAccent"
+        android:textColor="@color/material_dynamic_primary90"
 
-        android:layout_marginTop="16dp"/>
+        android:textSize="24sp" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-black"
         android:text="-Sergio Alejandro Garcia Pineda"
-        android:textSize="14sp"
-        android:textColor="@color/colorTextSecondary"
-        />
+        android:textColor="@color/material_dynamic_neutral40"
+        android:textSize="19sp" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-black"
         android:text="-Ulices Hernandez Rodriguez"
-        android:textSize="14sp"
-        android:textColor="@color/colorTextSecondary"
-        />
+        android:textColor="@color/material_dynamic_neutral60"
+        android:textSize="20sp" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="- Jhonatan Alvarado Pureco"
-        android:textSize="14sp"
-        android:textColor="@color/colorTextSecondary"
-        />
+        android:fontFamily="sans-serif-black"
+        android:text="-Julian Luquin Lopez"
+        android:textColor="@color/material_dynamic_neutral40"
+        android:textSize="20sp" />
+
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="-Julian Luquin"
-        android:textSize="14sp"
-        android:textColor="@color/colorTextSecondary"
-        />
+        android:fontFamily="sans-serif-black"
+        android:text="-Jonathan Alvarado"
+        android:textColor="@color/material_dynamic_neutral60"
+        android:textSize="20sp" />
 
 </LinearLayout>

@@ -21,7 +21,7 @@ public class CambioPantallas {
     public static void CambioMenu(Context context) {
         iniciarActividad(context, MenuBienvenida.class);
     }
-
+ //Utils.CambioMenu();
     public static void Registro(Context context) {
         iniciarActividad(context, PantallaRegristro.class);
     }
