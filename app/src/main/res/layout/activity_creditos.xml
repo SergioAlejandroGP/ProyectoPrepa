@@ -1,141 +1,77 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="16dp">
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="@drawable/img">
 
     <TextView
-        android:id="@+id/creditosTitulo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/creditos_titulo"
+        android:text="Créditos de la Aplicación"
         android:textSize="24sp"
         android:textStyle="bold"
-        android:textColor="@color/black"
+        android:textColor="@color/colorPrimaryC"
         android:paddingBottom="16dp"
-        android:shadowColor="#ffffff"
-        android:shadowDx="2"
-        android:shadowDy="2"
-        android:shadowRadius="2" />
+        />
 
     <ImageView
-        android:id="@+id/imagenPrincipal"
         android:layout_width="match_parent"
         android:layout_height="200dp"
+
         android:scaleType="centerCrop"
-        android:contentDescription="@string/img"
-        android:layout_below="@id/creditosTitulo"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="16dp" />
+        android:contentDescription=""
+        android:layout_marginBottom="16dp"/>
 
     <TextView
-        android:id="@+id/textoDesarrollado"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/desarrollado"
+        android:text="Desarrollado por: El Equipo de GymApp"
         android:textSize="16sp"
-        android:textColor="@color/black"
-        android:layout_below="@id/imagenPrincipal"
-        android:layout_marginTop="16dp"
-        android:shadowColor="#ffffff"
-        android:shadowDx="2"
-        android:shadowDy="2"
-        android:shadowRadius="2" />
+        android:textColor="@color/colorAccent"
+       />
+
+    <!-- Añadir más detalles de los créditos aquí -->
 
     <TextView
-        android:id="@+id/textoAgradecimiento"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/agradecimiento"
+        android:text="Especial agradecimiento a nuestros colaboradores:"
         android:textSize="16sp"
-        android:textColor="@color/black"
-        android:layout_below="@id/textoDesarrollado"
-        android:layout_marginTop="16dp"
-        android:shadowColor="#ffffff"
-        android:shadowDx="2"
-        android:shadowDy="2"
-        android:shadowRadius="2" />
+        android:textColor="@color/colorAccent"
+
+        android:layout_marginTop="16dp"/>
 
     <TextView
-        android:id="@+id/nombre1"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/nom1"
+        android:text="-Sergio Alejandro Garcia Pineda"
         android:textSize="14sp"
-        android:textColor="@color/black"
-        android:layout_below="@id/textoAgradecimiento"
-        android:layout_marginTop="16dp"
-        android:shadowColor="#ffffff"
-        android:shadowDx="2"
-        android:shadowDy="2"
-        android:shadowRadius="2" />
+        android:textColor="@color/colorTextSecondary"
+        />
 
     <TextView
-        android:id="@+id/nombre2"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/nom2"
+        android:text="-Ulices Hernandez Rodriguez"
         android:textSize="14sp"
-        android:textColor="@color/black"
-        android:layout_below="@id/nombre1"
-        android:layout_marginTop="8dp"
-        android:shadowColor="#ffffff"
-        android:shadowDx="2"
-        android:shadowDy="2"
-        android:shadowRadius="2" />
+        android:textColor="@color/colorTextSecondary"
+        />
 
     <TextView
-        android:id="@+id/nombre3"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/nom3"
+        android:text="- Jhonatan Alvarado Pureco"
         android:textSize="14sp"
-        android:textColor="@color/black"
-        android:layout_below="@id/nombre2"
-        android:layout_marginTop="8dp"
-        android:shadowColor="#ffffff"
-        android:shadowDx="2"
-        android:shadowDy="2"
-        android:shadowRadius="2" />
-
+        android:textColor="@color/colorTextSecondary"
+        />
     <TextView
-        android:id="@+id/nombre4"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/nom4"
+        android:text="-Julian Luquin"
         android:textSize="14sp"
-        android:textColor="@color/black"
-        android:layout_below="@id/nombre3"
-        android:layout_marginTop="8dp"
-        android:shadowColor="#ffffff"
-        android:shadowDx="2"
-        android:shadowDy="2"
-        android:shadowRadius="2" />
+        android:textColor="@color/colorTextSecondary"
+        />
 
-    <TextView
-        android:id="@+id/textCorreo"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/nombre4"
-        android:layout_marginTop="16dp"
-        android:text="@string/correo"
-        android:textColor="@color/black"
-        android:textSize="16sp"
-        android:shadowColor="#ffffff"
-        android:shadowDx="2"
-        android:shadowDy="2"
-        android:shadowRadius="2"/>
-
-    <Button
-        android:id="@+id/button_back"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentStart="true"
-        android:layout_alignParentBottom="true"
-        android:layout_marginStart="16dp"
-        android:layout_marginBottom="16dp"
-        android:backgroundTint="#FFFFFF"
-        android:drawableLeft="@drawable/imgflecha"
-        android:textColor="#000000" />
-
-</RelativeLayout>
+</LinearLayout>
