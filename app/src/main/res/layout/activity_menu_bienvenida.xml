@@ -1,4 +1,3 @@
-<?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -6,69 +5,118 @@
     android:layout_height="match_parent"
     tools:context=".MenuBienvenida">
 
-    <!-- Toolbar en la parte superior -->
+
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="0dp"
         android:layout_height="?attr/actionBarSize"
-        android:background="@color/colorAccentC"
-        android:theme="@style/ToolbarTheme"
+        app:title="@string/binvenido"
+        app:titleTextColor="@color/white"
+        android:fontFamily="@font/titulomain"
+        android:background="@color/black"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:menu="@menu/main_menu" />
 
 
-    <!-- Imagen 1 como botón -->
     <ImageButton
         android:id="@+id/imageButton1"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_margin="8dp"
-        android:src="@drawable/fondorutinas"
-        android:contentDescription="Rutinas"
+        android:background="@drawable/rounded_button_background"
+        android:src="@drawable/rutinas"
         app:layout_constraintTop_toBottomOf="@+id/toolbar"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toTopOf="@+id/imageButton2" />
 
-    <!-- Imagen 2 como botón -->
+    <TextView
+        android:id="@+id/textView1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-black"
+        android:text="@string/rutinas"
+        android:textColor="@color/black"
+        android:textSize="24sp"
+        app:layout_constraintEnd_toEndOf="@id/imageButton1"
+        app:layout_constraintStart_toStartOf="@id/imageButton1"
+        app:layout_constraintTop_toTopOf="@id/imageButton1" />
+
+
     <ImageButton
         android:id="@+id/imageButton2"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_margin="8dp"
-        android:src="@drawable/fondo2"
-        android:contentDescription="@string/cerrar_sesion"
+        android:background="@drawable/rounded_button_background"
+        android:src="@drawable/suplementos"
         app:layout_constraintTop_toBottomOf="@+id/imageButton1"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toTopOf="@+id/imageButton3" />
 
-    <!-- Imagen 3 como botón -->
+    <TextView
+        android:id="@+id/textView2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/suplementos"
+        android:fontFamily="sans-serif-black"
+        android:textColor="@color/black"
+        android:textSize="24sp"
+        app:layout_constraintTop_toTopOf="@id/imageButton2"
+        app:layout_constraintStart_toStartOf="@id/imageButton2"
+        app:layout_constraintEnd_toEndOf="@id/imageButton2" />
+
+
     <ImageButton
         android:id="@+id/imageButton3"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_margin="8dp"
-        android:src="@drawable/fondo2"
-        android:contentDescription="@string/cerrar_sesion"
+        android:background="@drawable/rounded_button_background"
+        android:src="@drawable/dietas"
         app:layout_constraintTop_toBottomOf="@+id/imageButton2"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toTopOf="@+id/imageButton4" />
 
-    <!-- Imagen 4 como botón -->
+    <TextView
+        android:id="@+id/textView3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/dietas"
+        android:fontFamily="sans-serif-black"
+        android:textColor="@color/black"
+        android:textSize="24sp"
+        app:layout_constraintTop_toTopOf="@id/imageButton3"
+        app:layout_constraintStart_toStartOf="@id/imageButton3"
+        app:layout_constraintEnd_toEndOf="@id/imageButton3" />
+
+
     <ImageButton
         android:id="@+id/imageButton4"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_margin="8dp"
-        android:src="@drawable/fondo2"
-        android:contentDescription="@string/cerrar_sesion"
-        app:layout_constraintTop_toBottomOf="@+id/imageButton3"
-        app:layout_constraintStart_toStartOf="parent"
+        android:background="@drawable/rounded_button_background"
+        android:src="@drawable/ejercicios"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/imageButton3" />
+
+    <TextView
+        android:id="@+id/textView4"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-black"
+        android:text="@string/ejercicios"
+        android:textColor="@color/black"
+        android:textSize="24sp"
+        app:layout_constraintEnd_toEndOf="@id/imageButton4"
+        app:layout_constraintStart_toStartOf="@id/imageButton4"
+        app:layout_constraintTop_toTopOf="@id/imageButton4" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

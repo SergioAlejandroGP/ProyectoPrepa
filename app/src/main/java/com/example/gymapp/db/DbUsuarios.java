@@ -2,6 +2,7 @@ package com.example.gymapp.db;
 
 import android.content.ContentValues;
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.util.Log;
@@ -115,6 +116,18 @@ public class DbUsuarios extends DbHelper {
             }
         }
         return encontrado;
+    }
+    public Usuario obtenerUsuarioActual() {
+        Usuario usuarioActual = null;
+
+        SharedPreferences sharedPreferences = context.getSharedPreferences("user", Context.MODE_PRIVATE);
+        String nombreUsuario = sharedPreferences.getString("user", null);
+
+        if (nombreUsuario != null) {
+              usuarioActual = buscarUsuario(nombreUsuario);
+        }
+
+        return usuarioActual;
     }
 
 }

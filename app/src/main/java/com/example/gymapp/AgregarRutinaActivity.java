@@ -10,6 +10,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.gymapp.R;
 import com.example.gymapp.db.DbRutinas;
+import com.example.gymapp.funciones.BackgroundUtils;
+import com.example.gymapp.funciones.CambioPantallas;
 import com.example.gymapp.funciones.Rutina;
 import com.example.gymapp.funciones.Utils;
 
@@ -23,6 +25,17 @@ public class AgregarRutinaActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_agregar_rutina);
+
+        BackgroundUtils.applyUserBackground(this);
+
+        Button backButton = findViewById(R.id.button_back);
+        backButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                CambioPantallas.CambioRutina(AgregarRutinaActivity.this);
+                finish();
+            }
+        });
 
         etNombreRutina = findViewById(R.id.etNombreRutina);
         etDescripcion = findViewById(R.id.etDescripcion);

@@ -9,36 +9,67 @@
         android:id="@+id/tvNombre"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Nombre"
-        android:textStyle="bold" />
+        android:text="@string/nombre"
+        android:textColor="#0B0B0B"
+        android:textStyle="bold"
+        android:shadowColor="#FDFDFD"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="4" />
 
     <TextView
         android:id="@+id/tvDescripcion"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Descripción" />
+        android:text="@string/descripcion"
+        android:textColor="#000000"
+        android:shadowColor="#FDFDFD"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="4" />
 
     <TextView
         android:id="@+id/tvEjercicios"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Ejercicios" />
+        android:text="@string/ejercicios"
+        android:textColor="#000000"
+        android:shadowColor="#FDFDFD"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="4" />
 
     <TextView
         android:id="@+id/tvSeriesRepeticiones"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Series y Repeticiones" />
+        android:text="@string/series_reps"
+        android:textColor="#000000"
+        android:shadowColor="#FDFDFD"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="4" />
 
     <TextView
         android:id="@+id/tvDescanso"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Descanso" />
+        android:text="@string/descanso"
+        android:textColor="#000000"
+        android:shadowColor="#FDFDFD"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="4" />
 
     <Button
         android:id="@+id/buttonEliminarRutina"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Eliminar" />
+        android:backgroundTint="#121212"
+        android:text="@string/eliminar"
+        android:textColor="#FAFAFA"
+        android:shadowColor="#FDFDFD"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="4" />
 </LinearLayout>

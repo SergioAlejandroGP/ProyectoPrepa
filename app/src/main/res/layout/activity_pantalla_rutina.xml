@@ -7,12 +7,20 @@
         android:id="@+id/editTextBuscador"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Buscar rutina por nombre"
+        android:layout_margin="8dp"
+        android:fontFamily="sans-serif-black"
+        android:hint="@string/buscar_rutina"
+        android:imeOptions="actionDone"
         android:inputType="text"
         android:maxLines="1"
         android:singleLine="true"
-        android:imeOptions="actionDone"
-        android:layout_margin="8dp"/>
+        android:textColor="#050505"
+        android:textColorHighlight="#000000"
+        android:textColorHint="#020202"
+        android:shadowColor="#FDFDFD"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="4" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerViewRutinas"
@@ -21,21 +29,36 @@
         android:layout_below="@id/editTextBuscador" />
 
     <Button
-        android:id="@+id/botonRegreso"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Regresar"
-        android:layout_alignParentBottom="true"
-        android:layout_centerHorizontal="true"
-        android:layout_marginBottom="64dp" />
-
-    <Button
         android:id="@+id/botonAgregarRutina"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Agregar Rutina"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentRight="true"
         android:layout_alignParentBottom="true"
-        android:layout_centerHorizontal="true"
-        android:layout_marginBottom="16dp" />
+        android:layout_marginRight="16dp"
+        android:layout_marginBottom="16dp"
+        android:backgroundTint="#FFFFFF"
+        android:drawableEnd="@drawable/mas"
+        android:shadowColor="#FDFDFD"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="4" />
+
+    <Button
+        android:id="@+id/botonRegreso"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="16dp"
+        android:layout_marginLeft="16dp"
+        android:layout_marginBottom="16dp"
+        android:backgroundTint="#FFFFFF"
+        android:drawableLeft="@drawable/imgflecha"
+        android:shadowColor="#FDFDFD"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="4" />
 
 </RelativeLayout>

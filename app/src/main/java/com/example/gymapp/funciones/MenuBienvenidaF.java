@@ -70,7 +70,9 @@ public class MenuBienvenidaF {
             return true;
         } else if (id == R.id.menuCredits) {
             showCredits(activity);
-            activity.finish();
+            return true;
+        }else  if (id == R.id.action_settings) {
+            CambioPantallas.CambioFonfo(activity);
             return true;
         }
         return false;

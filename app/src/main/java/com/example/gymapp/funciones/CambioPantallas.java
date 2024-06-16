@@ -12,16 +12,27 @@ import androidx.appcompat.app.AlertDialog;
 import com.example.gymapp.InicioDeSecion;
 import com.example.gymapp.MenuBienvenida;
 import com.example.gymapp.PantallaAdmin;
+import com.example.gymapp.PantallaComida;
 import com.example.gymapp.PantallaRegristro;
+import com.example.gymapp.PantallaRutina;
+import com.example.gymapp.SettingsActivity;
 import com.example.gymapp.db.DbUsuarios;
 import com.google.android.material.snackbar.Snackbar;
 
 public class CambioPantallas {
 
+    public  static void CambioFonfo(Context context){
+        iniciarActividad(context, SettingsActivity.class);
+    }
     public static void CambioMenu(Context context) {
         iniciarActividad(context, MenuBienvenida.class);
     }
-
+    public static void CambioRutina(Context context) {
+        iniciarActividad(context, PantallaRutina.class);
+    }
+    public static void CambioDietas(Context context){
+        iniciarActividad(context, PantallaComida.class);
+    }
     public static void Registro(Context context) {
         iniciarActividad(context, PantallaRegristro.class);
     }
@@ -43,13 +54,16 @@ public class CambioPantallas {
 
                 if (usuario.isEmpty() || contraseña.isEmpty()) {
                     Utils.MensajeErrorS(context);
-                    txtUser.setTextColor(usuario.isEmpty() ? Color.RED : Color.WHITE);
-                    txtPass.setTextColor(contraseña.isEmpty() ? Color.RED : Color.WHITE);
+                    txtUser.setTextColor(usuario.isEmpty() ? Color.RED : Color.BLACK);
+                    txtPass.setTextColor(contraseña.isEmpty() ? Color.RED : Color.BLACK);
+                    txtUser.setHintTextColor(usuario.isEmpty() ? Color.RED : Color.BLACK);
+                    txtPass.setHintTextColor(contraseña.isEmpty() ? Color.RED : Color.BLACK);
                 } else {
                     DbUsuarios dbUsuarios = new DbUsuarios(context);
 
                     if (dbUsuarios.usuarioExiste(usuario)) {
                         mostrarDialogo(context, "Error", "El usuario ya existe. Por favor, elija un nombre de usuario diferente.");
+                        ColorText.ColorRojo(txtUser,txtPass);
                     } else {
                         long id = dbUsuarios.ingresarUsuarios(usuario, contraseña);
                         if (id > 0) {

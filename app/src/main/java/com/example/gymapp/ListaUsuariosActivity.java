@@ -10,6 +10,7 @@ import android.widget.SearchView;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.gymapp.db.DbUsuarios;
+import com.example.gymapp.funciones.BackgroundUtils;
 import com.example.gymapp.funciones.Usuario;
 
 import java.util.ArrayList;
@@ -27,6 +28,9 @@ public class ListaUsuariosActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_lista_usuarios);
+
+        BackgroundUtils.applyUserBackground(this);
+
 
         dbUsuarios = new DbUsuarios(this);
         listViewUsuarios = findViewById(R.id.listViewUsuarios);

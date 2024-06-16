@@ -24,6 +24,11 @@ public class RutinaAdapter extends RecyclerView.Adapter<RutinaAdapter.RutinaView
         this.context = context;
     }
 
+    public void actualizarLista(List<Rutina> nuevaListaRutinas) {
+        listaRutinas.clear();
+        listaRutinas.addAll(nuevaListaRutinas);
+        notifyDataSetChanged();
+    }
     @NonNull
     @Override
     public RutinaViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
@@ -36,6 +41,9 @@ public class RutinaAdapter extends RecyclerView.Adapter<RutinaAdapter.RutinaView
         Rutina rutinaActual = listaRutinas.get(position);
         holder.nombreRutina.setText(rutinaActual.getNombre());
         holder.descripcionRutina.setText(rutinaActual.getDescripcion());
+        holder.tvEjercicios.setText(rutinaActual.getEjercicios());
+        holder.tvSeriesRepeticiones.setText(rutinaActual.getSeriesRepeticiones());
+        holder.tvDescanso.setText(rutinaActual.getDescanso());
 
         holder.botonEliminarRutina.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -62,12 +70,18 @@ public class RutinaAdapter extends RecyclerView.Adapter<RutinaAdapter.RutinaView
     public static class RutinaViewHolder extends RecyclerView.ViewHolder {
         public TextView nombreRutina;
         public TextView descripcionRutina;
+        public TextView tvEjercicios;
+        public TextView tvSeriesRepeticiones;
+        public TextView tvDescanso;
         public Button botonEliminarRutina;
 
         public RutinaViewHolder(@NonNull View itemView) {
             super(itemView);
             nombreRutina = itemView.findViewById(R.id.tvNombre);
             descripcionRutina = itemView.findViewById(R.id.tvDescripcion);
+            tvEjercicios = itemView.findViewById(R.id.tvEjercicios);
+            tvSeriesRepeticiones = itemView.findViewById(R.id.tvSeriesRepeticiones);
+            tvDescanso = itemView.findViewById(R.id.tvDescanso);
             botonEliminarRutina = itemView.findViewById(R.id.buttonEliminarRutina);
         }
     }

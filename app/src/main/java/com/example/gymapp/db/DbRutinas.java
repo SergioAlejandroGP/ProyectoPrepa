@@ -16,6 +16,43 @@ public class DbRutinas extends DbHelper {
     public DbRutinas(Context context) {
         super(context);
         database = getWritableDatabase();
+        inicializarDatosPorDefecto();
+    }
+
+    private void inicializarDatosPorDefecto() {
+
+        if (obtenerNumeroDeRutinas() == 0) {
+            agregarRutina(new Rutina(
+                    "Rutina para principiantes",
+                    "Rutina diseñada para principiantes en el gimnasio",
+                    "Press de banca, Sentadillas, Dominadas, Plancha",
+                    "3 series de 10 repeticiones cada ejercicio",
+                    "1 minuto de descanso entre cada serie"
+            ));
+
+            agregarRutina(new Rutina(
+                    "Rutina de fuerza avanzada",
+                    "Rutina intensa para aumentar la fuerza muscular",
+                    "Peso muerto, Press militar, Fondos en paralelas, Peso corporal",
+                    "5 series de 5 repeticiones cada ejercicio",
+                    "2 minutos de descanso entre cada serie"
+            ));
+
+            agregarRutina(new Rutina(
+                    "Rutina de cardio",
+                    "Rutina cardiovascular para mejorar resistencia y quemar calorías",
+                    "Correr en cinta, Saltos al cajón, Remo en máquina, Burpees",
+                    "Intervalos de 1 minuto de actividad seguido de 30 segundos de descanso",
+                    "Descanso activo entre ejercicios"
+            ));
+        }
+    }
+    private int obtenerNumeroDeRutinas() {
+        Cursor cursor = database.rawQuery("SELECT COUNT(*) FROM " + TABLE_RUTINAS, null);
+        cursor.moveToFirst();
+        int count = cursor.getInt(0);
+        cursor.close();
+        return count;
     }
 
     public long agregarRutina(Rutina rutina) {

@@ -20,4 +20,9 @@ public class Usuario {
     public int getId() {
         return id;
     }
+
+    public void setUser(String user) {
+        this.user = user;
+    }
+
 }

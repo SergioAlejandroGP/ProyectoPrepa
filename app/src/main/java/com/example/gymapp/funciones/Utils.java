@@ -35,8 +35,10 @@ public class Utils {
         if (isLoggedIn) {
             if (username.equals("admin")) {
                 CambioPantallas.Admin(activity);
+
             } else {
                 CambioPantallas.CambioMenu(activity);
+
             }
             activity.finish();
         }

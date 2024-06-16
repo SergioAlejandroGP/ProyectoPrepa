@@ -11,43 +11,100 @@
         android:id="@+id/etNombreRutina"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Nombre de la Rutina"
-        android:inputType="text" />
+        android:hint="@string/nombre_rutina"
+        android:inputType="text"
+        android:textColor="#000000"
+        android:textColorHint="#000000"
+        android:shadowColor="#FDFDFD"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="4" />
 
     <EditText
         android:id="@+id/etDescripcion"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Descripción"
-        android:inputType="text" />
+        android:hint="@string/descripcion"
+        android:inputType="text"
+        android:textColor="#000000"
+        android:textColorHint="#040404"
+        android:shadowColor="#FDFDFD"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="4" />
 
     <EditText
         android:id="@+id/etEjercicios"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Ejercicios"
-        android:inputType="text" />
+        android:hint="@string/ejercicio"
+        android:inputType="text"
+        android:textColor="#000000"
+        android:textColorHighlight="#000000"
+        android:textColorHint="#000000"
+        android:shadowColor="#FDFDFD"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="4" />
 
     <EditText
         android:id="@+id/etSeriesRepeticiones"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Series y Repeticiones"
-        android:inputType="text" />
+        android:hint="@string/series_reps"
+        android:inputType="text"
+        android:textColor="#000000"
+        android:textColorHint="#000000"
+        android:shadowColor="#FDFDFD"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="4" />
 
     <EditText
         android:id="@+id/etDescanso"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Descanso"
-        android:inputType="text" />
+        android:hint="@string/descanso"
+        android:inputType="text"
+        android:textColor="#000000"
+        android:textColorHint="#090909"
+        android:shadowColor="#FDFDFD"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="4" />
 
     <Button
         android:id="@+id/btnAgregarRutina"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Agregar Rutina"
         android:layout_gravity="center_horizontal"
-        android:layout_marginTop="16dp" />
+        android:layout_marginTop="16dp"
+        android:backgroundTint="#000000"
+        android:text="@string/agregar_rutina"
+        android:textColor="#FFFFFF"
+        android:shadowColor="#FDFDFD"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="4" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <Button
+        android:id="@+id/button_back"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start"
+        android:layout_marginStart="25dp"
+        android:layout_marginBottom="28dp"
+        android:backgroundTint="#FAFAFA"
+        android:drawableLeft="@drawable/imgflecha"
+        android:textColor="#000000"
+        android:shadowColor="#FDFDFD"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="4" />
 
 </LinearLayout>

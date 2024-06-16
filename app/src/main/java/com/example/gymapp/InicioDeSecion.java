@@ -16,6 +16,7 @@ import android.widget.Toast;
 import com.example.gymapp.InicioDeSecion;
 
 import com.example.gymapp.db.DbUsuarios;
+import com.example.gymapp.funciones.BackgroundUtils;
 import com.example.gymapp.funciones.CambioPantallas;
 import com.example.gymapp.funciones.ColorText;
 import com.google.android.material.snackbar.Snackbar;
@@ -31,6 +32,9 @@ public class InicioDeSecion extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_inicio_de_secion);
+
+        BackgroundUtils.applyUserBackground(this);
+
         txtUser = findViewById(R.id.txtUser);
         txtPass = findViewById(R.id.txtPass);
         btnAgregar = findViewById(R.id.btnAgregar);
@@ -57,13 +61,17 @@ public class InicioDeSecion extends AppCompatActivity {
                     Utils.MensajeErrorS(InicioDeSecion.this);
                      if (usuario.isEmpty() ) {
                         txtUser.setHintTextColor(Color.RED);
+                        txtUser.setTextColor(Color.RED);
                     } else {
                         txtUser.setHintTextColor(Color.BLACK);
+                        txtUser.setTextColor(Color.BLACK);
                     }
                     if (contraseña.isEmpty()) {
                         txtPass.setHintTextColor(Color.RED);
+                        txtPass.setTextColor(Color.RED);
                     } else {
                         txtPass.setHintTextColor(Color.BLACK);
+                        txtPass.setTextColor(Color.BLACK);
                     }
                 }else if (usuario.equals("admin") && contraseña.equals("admin")) {
                     Utils.GuardarSesion(InicioDeSecion.this,usuario);

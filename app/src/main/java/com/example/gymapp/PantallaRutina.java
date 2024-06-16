@@ -12,6 +12,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.gymapp.funciones.BackgroundUtils;
 import com.example.gymapp.funciones.CambioPantallas;
 import com.example.gymapp.funciones.Rutina;
 import com.example.gymapp.funciones.RutinaAdapter;
@@ -32,6 +33,10 @@ public class PantallaRutina extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_pantalla_rutina);
+
+        BackgroundUtils.applyUserBackground(this);
+
+
 
         recyclerViewRutinas = findViewById(R.id.recyclerViewRutinas);
         recyclerViewRutinas.setLayoutManager(new LinearLayoutManager(this));
@@ -61,7 +66,9 @@ public class PantallaRutina extends AppCompatActivity {
         botonRegreso.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+
                 CambioPantallas.CambioMenu(PantallaRutina.this);
+                finish();
             }
         });
 

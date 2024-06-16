@@ -21,24 +21,32 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:queryHint="Buscar usuario" />
+            android:queryHint="@string/buscar_usuario" />
 
         <ImageButton
             android:id="@+id/btnRefrescar"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Refrescar"
+            android:contentDescription="@string/refrescar"
             android:src="@android:drawable/ic_popup_sync" />
     </LinearLayout>
 
-    <ListView
-        android:id="@+id/listViewUsuarios"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_below="@id/searchViewUsuario"
+    <Button
+        android:id="@+id/button_back"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="25dp"
+        android:layout_marginBottom="28dp"
+        android:backgroundTint="#FAFAFA"
+        android:drawableLeft="@drawable/imgflecha"
+        android:shadowColor="#FDFDFD"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="4"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/linearLayout3" />
+        app:layout_constraintStart_toStartOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

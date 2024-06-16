@@ -10,19 +10,75 @@
         android:id="@+id/btnBackground1"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:backgroundTint="#020202"
         android:text="@string/fondo1"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toTopOf="@+id/btnBackground2" />
+        app:layout_constraintBaseline_toBaselineOf="@+id/btnBackground2"
+        app:layout_constraintEnd_toStartOf="@+id/btnBackground2"
+        app:layout_constraintHorizontal_chainStyle="packed"
+        app:layout_constraintStart_toStartOf="parent" />
 
     <Button
         android:id="@+id/btnBackground2"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="99dp"
+        android:layout_marginEnd="2dp"
+        android:backgroundTint="#020202"
         android:text="@string/fondo2"
-        app:layout_constraintTop_toBottomOf="@+id/btnBackground1"
-        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent" />
+        app:layout_constraintStart_toEndOf="@+id/btnBackground1"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <Button
+        android:id="@+id/btnBackground3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:backgroundTint="#020202"
+        android:text="@string/fondo3"
+        app:layout_constraintBaseline_toBaselineOf="@+id/btnBackground4"
+        app:layout_constraintEnd_toStartOf="@+id/btnBackground4"
+        app:layout_constraintHorizontal_chainStyle="packed"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <Button
+        android:id="@+id/btnBackground4"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:backgroundTint="#020202"
+        android:layout_marginEnd="17dp"
+        android:text="@string/fondo4"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/btnBackground3"
+        app:layout_constraintTop_toBottomOf="@+id/btnBackground1" />
+
+    <Button
+        android:id="@+id/btnBackground5"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="48dp"
+        android:layout_marginEnd="17dp"
+        android:backgroundTint="#020202"
+        android:text="@string/fondo5"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toEndOf="@+id/btnBackground3"
+        app:layout_constraintTop_toBottomOf="@+id/btnBackground1" />
+
+    <Button
+        android:id="@+id/button_back"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="25dp"
+        android:layout_marginBottom="27dp"
+        android:backgroundTint="#FAFAFA"
+        android:drawableLeft="@drawable/imgflecha"
+        android:shadowColor="#FDFDFD"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="4"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

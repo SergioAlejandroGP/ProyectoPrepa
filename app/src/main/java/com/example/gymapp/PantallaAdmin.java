@@ -8,6 +8,7 @@ import android.widget.Button;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.gymapp.funciones.BackgroundUtils;
 import com.example.gymapp.funciones.Utils;
 
 public class PantallaAdmin extends AppCompatActivity {
@@ -20,6 +21,8 @@ public class PantallaAdmin extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_pantalla_admin);
+
+        BackgroundUtils.applyUserBackground(this);
 
         btnCerrarSesion = findViewById(R.id.btnCerrarSesion);
         btnCerrarSesion.setOnClickListener(new View.OnClickListener() {

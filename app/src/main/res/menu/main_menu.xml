@@ -1,15 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:android="http://schemas.android.com/apk/res/android">
+
     <item
-        android:id="@+id/menuCerrar"
-        android:title="@string/cerrar_sesion"
-        android:showAsAction="never"
-        app:actionLayout="@layout/menu_item_layout"/>
-    <item
-        android:id="@+id/menuCredits"
-        android:title="Créditos"
-        android:showAsAction="never"
-        app:actionLayout="@layout/menu_item_layout"/>
+        app:showAsAction="always"
+        android:title=""
+        android:icon="@drawable/baseline_menu_24">
+        <menu>
+            <item
+                android:id="@+id/menuCredits"
+                android:title="@string/info"
+                app:actionLayout="@layout/menu_item_layout"
+                android:icon="@drawable/baseline_info_24"/>
+            <item
+                android:id="@+id/action_settings"
+                android:title="@string/configuracion"
+                android:orderInCategory="100"
+                android:icon="@drawable/baseline_settings_24"/>
+            <item
+                android:id="@+id/menuCerrar"
+                android:title="@string/cerrar_sesion"
+                app:actionLayout="@layout/menu_item_layout"
+                android:icon="@drawable/baseline_logout_24"/>
+
+
+        </menu>
+
+    </item>
 
 </menu>
