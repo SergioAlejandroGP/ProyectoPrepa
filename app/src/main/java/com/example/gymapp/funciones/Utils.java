@@ -37,10 +37,12 @@ public class Utils {
                 CambioPantallas.Admin(activity);
 
             } else {
-                CambioPantallas.CambioMenu(activity);
+                CambioPantallas.InicioDeSecion(activity);
 
             }
             activity.finish();
+        }else{
+            CambioPantallas.InicioDeSecion(activity);
         }
     }
 
