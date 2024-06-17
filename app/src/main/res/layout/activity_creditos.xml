@@ -23,6 +23,7 @@
         android:layout_width="match_parent"
         android:layout_height="200dp"
         android:scaleType="centerCrop"
+        android:src="@drawable/logoapp"
         android:contentDescription="@string/img"
         android:layout_below="@id/creditosTitulo"
         android:layout_marginTop="16dp"
