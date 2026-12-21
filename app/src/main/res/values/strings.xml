@@ -36,13 +36,13 @@
     <string name="buscar_ejercicio">Buscar ejercicio por nombre</string>
     <!-- Textos del creditos -->
     <string name="creditos_titulo">Créditos de la Aplicación</string>
-    <string name="desarrollado">Desarrollado por: El Equipo de GymApp</string>
+    <string name="desarrollado">Desarrollado por: El equipo de GymApp</string>
     <string name="agradecimiento">Especial agradecimiento a nuestros colaboradores:</string>
     <string name="nom1">-Sergio Alejandro Garcia Pineda- Programador</string>
     <string name="nom2">-Ulices Hernandez Rodriguez- Segundo Programador Principal</string>
     <string name="nom3">- Jhonatan Alvarado Pureco- Diseñador de la app</string>
     <string name="nom4">-Julian Luquin- Programador Principal</string>
-    <string name="correo">Correo para reportar errores o bugs:  </string>
+    <string name="correo">Para reportar errores o bugs, abre un issue en el repositorio de GitHub.</string>
     <string name="img">img</string>
     <!-- Textos del lista usuarios -->
     <string name="buscar_usuario">Buscar usuario</string>
